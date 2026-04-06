@@ -1,0 +1,112 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ── Project metadata ───────────────────────────────────────────────────────────
+[project]
+name = "prompt-lab"
+version = "0.1.0"
+description = "Git for prompts — version, test, and optimize your LLM prompts automatically."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["llm", "prompt-engineering", "mlops", "optimization", "testing"]
+requires-python = ">=3.8"
+
+# Minimal runtime dependency — only click is truly required.
+# Everything else is optional so users aren't forced to install
+# heavy ML stacks just to use the core versioning + evaluation.
+dependencies = [
+    "click>=8.0",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# ── Optional dependency groups ────────────────────────────────────────────────
+[project.optional-dependencies]
+
+# Rich terminal output for the CLI
+rich = ["rich>=13.0"]
+
+# Model providers
+openai    = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+
+# DSPy optimizer (heavy — pin separately in your project)
+dspy = ["dspy-ai>=2.0"]
+
+# Streamlit GUI
+ui = ["streamlit>=1.30", "pandas>=1.5"]
+
+# Statistical helpers (optional; pure-Python fallback is built in)
+scipy = ["scipy>=1.10"]
+
+# Install everything except DSPy (suitable for most users)
+all = [
+    "rich>=13.0",
+    "openai>=1.0",
+    "anthropic>=0.20",
+    "streamlit>=1.30",
+    "pandas>=1.5",
+    "scipy>=1.10",
+]
+
+# Development / CI
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "rich>=13.0",
+    "pandas>=1.5",
+]
+
+# ── Entry points ───────────────────────────────────────────────────────────────
+[project.scripts]
+prompt-lab = "prompt_lab.ui.cli:main"
+
+# ── URLs ───────────────────────────────────────────────────────────────────────
+[project.urls]
+Homepage   = "https://github.com/your-handle/prompt-lab"
+Repository = "https://github.com/your-handle/prompt-lab"
+Issues     = "https://github.com/your-handle/prompt-lab/issues"
+
+# ── Tool configuration ────────────────────────────────────────────────────────
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["prompt_lab*"]
+exclude = ["tests*"]
+
+# ── pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths   = ["tests"]
+python_files  = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+# ── coverage ──────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source   = ["prompt_lab"]
+omit     = ["prompt_lab/ui/streamlit_app.py"]   # Streamlit app tested via helpers
+
+[tool.coverage.report]
+show_missing = true
+skip_empty   = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "@abstractmethod",
+]
